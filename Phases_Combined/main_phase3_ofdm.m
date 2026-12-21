@@ -99,5 +99,10 @@ semilogy(EbN0_dB, ber_qam_fs_unc,  'r-',  'LineWidth', 1.5);
 semilogy(EbN0_dB, ber_qam_fs_cod,  'r--', 'LineWidth', 1.5);
 grid on; ylim([1e-5 1]); xlim([0 30]);
 xlabel('E_b / N_0 (dB)'); ylabel('BER');
-title(sprintf('Frequency-Selective Channel (%d Taps)', cfg.L_taps));
+title('Frequency-Selective Channel');
 legend('BPSK Uncoded', 'BPSK Coded', '16-QAM Uncoded', '16-QAM Coded', 'Location', 'southwest');
+
+%% 7. Save the figures used in the report
+exportgraphics(findobj('Type','figure','Name','Part 3 - BPSK OFDM Performance'),   'fig_1.png', 'Resolution', 200);
+exportgraphics(findobj('Type','figure','Name','Part 3 - 16-QAM OFDM Performance'), 'fig_2.png', 'Resolution', 200);
+exportgraphics(findobj('Type','figure','Name','Part 3 - All 8 OFDM Cases'),        'fig_3.png', 'Resolution', 200);
